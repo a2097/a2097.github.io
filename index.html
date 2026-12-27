@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Damia Irdina Binti Mohd Hafiz's Mobile Application Programming e-Portfolio, showcasing labs, projects, reflections and technical skills.">
+    <title>Damia Irdina | Mobile Application Programming e-Portfolio</title>
+
+    <style>
+        :root {
+            --primary: #287a55;
+            --primary-dark: #18563b;
+            --primary-light: #e5f3eb;
+            --accent: #b5d9bf;
+            --background: #f6faf7;
+            --surface: #ffffff;
+            --text: #26372e;
+            --muted: #68786e;
+            --border: #dce9df;
+            --shadow: 0 8px 25px rgba(32, 80, 53, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.91rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.7rem;
+            cursor: pointer;
+        }
+
+        /* General sections */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+            text-align: center;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 8px 0 12px;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            color: var(--primary-dark);
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(181, 217, 191, 0.5), transparent 30%),
+                linear-gradient(135deg, #e9f5ed, #f8fbf8 65%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 90px 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-bottom: 22px;
+            background: #d5ebdc;
+            color: var(--primary-dark);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            color: var(--primary-dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 680px;
+            margin: 25px 0;
+            font-size: 1.08rem;
+            color: var(--muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 23px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .button-outline:hover {
+            background: var(--primary-light);
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px 30px;
+            max-width: 650px;
+            margin-top: 42px;
+        }
+
+        .profile-detail {
+            padding-left: 13px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .profile-detail small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-detail strong {
+            color: var(--text);
+            font-size: 0.93rem;
+        }
+
+        /* SDG */
+        .sdg-section {
+            padding: 45px 0;
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .sdg-content {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .sdg-number {
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-dark);
+            border-radius: 18px;
+            font-size: 2.3rem;
+            font-weight: 900;
+        }
+
+        .sdg-content h2 {
+            margin-bottom: 7px;
+            font-size: 1.5rem;
+        }
+
+        .sdg-content p {
+            color: #dceee2;
+            max-width: 850px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px rgba(32, 80, 53, 0.12);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-label {
+            display: inline-block;
+            padding: 5px 11px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 50px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-bottom: 20px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #e9f0eb;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 18px 0;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .reflection {
+            padding: 16px;
+            margin-top: 16px;
+            background: #f2f8f3;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .reflection h4 {
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+            font-size: 0.91rem;
+        }
+
+        .reflection p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Projects */
+        .projects-section {
+            background: #edf5ef;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card .card-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .project-problem {
+            padding: 15px;
+            background: #f4f8f4;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .project-problem strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Reflection */
+        .reflection-section {
+            background: white;
+        }
+
+        .reflection-panel {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .reflection-panel p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .reflection-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .skill {
+            min-height: 115px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 18px;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: 0.2s ease;
+        }
+
+        .skill:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .skill-icon {
+            font-size: 1.6rem;
+        }
+
+        .skill strong {
+            font-size: 0.91rem;
+            color: var(--primary-dark);
+        }
+
+        /* Resources */
+        .resources-section {
+            background: #edf5ef;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            padding: 23px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .resource-card h3 {
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .resource-card ul {
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        .resource-card li {
+            margin-bottom: 7px;
+        }
+
+        .resource-card a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+
+        .acknowledgement {
+            grid-column: 1 / -1;
+            padding: 22px;
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 14px;
+        }
+
+        .acknowledgement h3 {
+            margin-bottom: 8px;
+        }
+
+        .acknowledgement p {
+            color: #dceee2;
+        }
+
+        /* Footer */
+        footer {
+            padding: 35px 0;
+            background: #143e2c;
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            color: #d2e5d8;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        .footer-year {
+            margin-top: 7px;
+            font-size: 0.82rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: 65px;
+                position: relative;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 5%;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 12px 0;
+                font-size: 0.95rem;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+
+            .sdg-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sdg-number {
+                margin: auto;
+            }
+
+            .card-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .acknowledgement {
+                grid-column: auto;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .reflection-panel {
+                padding: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo" aria-label="Damia Irdina e-Portfolio Home">
+                DAMIA<span>.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#labs">Labs</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#reflection">Reflection</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-label">MOBILE APPLICATION PROGRAMMING · E-PORTFOLIO</span>
+
+                    <h1>
+                        Hello, I'm <span>Damia Irdina.</span>
+                        <br>
+                        Welcome to my learning journey.
+                    </h1>
+
+                    <p class="hero-description">
+                        I am a third year student in FTSM. This website is built to
+                        showcase the results of my learning in Mobile Application
+                        Programming for this semester. It highlights my lab
+                        activities, application development projects, technical
+                        skills and personal reflections.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#labs" class="button button-primary">Explore My Work</a>
+                        <a href="#reflection" class="button button-outline">My Reflection</a>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-detail">
+                            <small>Full Name</small>
+                            <strong>DAMIA IRDINA BINTI MOHD HAFIZ</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <small>Matric Number</small>
+                            <strong>A209776</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <small>Programme</small>
+                            <strong>Computer Science - Software Technology</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <small>Instructor</small>
+                            <strong>Dr. Norizal</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SDG 3 -->
+        <section class="sdg-section" aria-labelledby="sdg-heading">
+            <div class="container sdg-content">
+                <div class="sdg-number" role="img" aria-label="Sustainable Development Goal 3">03</div>
+
+                <div>
+                    <h2 id="sdg-heading">SDG 3: Good Health and Well-being</h2>
+                    <p>
+                        MyCalorie supports SDG 3 by promoting better nutritional
+                        awareness and healthier eating habits. Evidence-based dietary
+                        strategies for weight loss, weight gain and weight maintenance
+                        are important in developing a healthy relationship with food.
+                        By providing calorie tracking, daily calorie recommendations
+                        and nutritional information, the application helps users make
+                        more informed decisions about their diet.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LABS -->
+        <section id="labs">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Practical Learning</span>
+                    <h2>Lab Activities</h2>
+                    <p>
+                        A collection of five lab activities that developed
+                        my understanding of Android application development,
+                        from basic user interfaces to local database integration.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+
+                    <!-- LAB 1 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="card-label">LAB 01 · USER INTERFACE</span>
+                            <h3>Lab 1: UI Development</h3>
+                            <p class="card-description">
+                                Introduction to building an Android application
+                                interface and arranging visual components to create
+                                a clear and organised user experience.
+                            </p>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/5kojqfmsGoI"
+                                    title="Lab 1 - User Interface Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Reflection</h4>
+                                <p>
+                                    This lab introduced me to the fundamentals
+                                    of designing an Android user interface. I learned
+                                    how to organise interface elements and apply basic
+                                    layout principles to make an application easier to use.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LAB 2 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="card-label">LAB 02 · INTERACTION</span>
+                            <h3>Lab 2: User Interaction</h3>
+                            <p class="card-description">
+                                Implementing interactive components and managing
+                                user input to make an application more responsive
+                                and functional.
+                            </p>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/ev4p8vdgJJE"
+                                    title="Lab 2 - User Interaction Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Reflection</h4>
+                                <p>
+                                    Through this lab, I learned how to make
+                                    application components respond to user actions.
+                                    I also gained a better understanding of state
+                                    management and how user input can affect the
+                                    information displayed on the screen.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LAB 3 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="card-label">LAB 03 · MATERIAL DESIGN</span>
+                            <h3>Lab 3: Material Design</h3>
+                            <p class="card-description">
+                                Applying Material Design principles and components
+                                to improve the visual consistency and usability
+                                of the application.
+                            </p>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/YazRxDs83Ww"
+                                    title="Lab 3 - Material Design Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Reflection</h4>
+                                <p>
+                                    This lab helped me understand how Material
+                                    Design contributes to a consistent application
+                                    appearance. I learned to use reusable components,
+                                    colours and visual hierarchy to improve the
+                                    overall user experience.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LAB 4 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="card-label">LAB 04 · NAVIGATION</span>
+                            <h3>Lab 4: Application Navigation</h3>
+                            <p class="card-description">
+                                Developing navigation between application screens
+                                and organising multiple features into a connected
+                                application flow.
+                            </p>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/yEqWmXOxsjw"
+                                    title="Lab 4 - Navigation Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Reflection</h4>
+                                <p>
+                                    I learned how to connect different screens using
+                                    navigation routes and manage movement between
+                                    application features. This was an important step
+                                    towards developing a complete application rather
+                                    than separate interface screens.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LAB 5 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="card-label">LAB 05 · ROOM DATABASE</span>
+                            <h3>Lab 5: Local Data Persistence</h3>
+                            <p class="card-description">
+                                Integrating Room Database to store, retrieve and
+                                manage application data locally on an Android device.
+                            </p>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/COzKgwHx6n8"
+                                    title="Lab 5 - Room Database Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Reflection</h4>
+                                <p>
+                                    This lab introduced me to persistent
+                                    local data storage using Room Database. I learned
+                                    how entities, data access objects and database
+                                    classes work together to manage information
+                                    beyond temporary screen states.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects-section" id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Application Development</span>
+                    <h2>Projects</h2>
+                    <p>
+                        My application development journey, progressing from
+                        navigation and functional features to database, API,
+                        hardware and cloud integration.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+
+                    <!-- PROJECT 1 -->
+                    <article class="card project-card">
+                        <div class="card-content">
+                            <span class="card-label">PROJECT 01 · LAB 4</span>
+                            <h3>MyCalorie – Calorie Tracking Application</h3>
+
+                            <p class="card-description">
+                                An Android application designed to help users
+                                monitor their daily calorie intake and support
+                                their personal weight management goals.
+                            </p>
+
+                            <div class="project-problem">
+                                <strong>Problem Statement</strong>
+                                Weight management depends on several factors,
+                                including the amount and type of food consumed
+                                and meal timing. MyCalorie helps users track their
+                                daily calorie intake according to their calorie
+                                deficit goals while providing meal suggestions
+                                to support healthier eating habits.
+                            </div>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/B_fpkFGpSNw"
+                                    title="MyCalorie Project 1 Video Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Lessons Learned</h4>
+                                <p>
+                                    Developing this project helped me combine
+                                    user interface design, interaction and
+                                    navigation into a functional Android application.
+                                    I also learned the importance of organising
+                                    application features and maintaining a consistent
+                                    user experience across multiple screens.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a class="button button-primary"
+                                   href="https://github.com/a2097/A209776_Damia_Norizal_Project1"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJECT 2 -->
+                    <article class="card project-card">
+                        <div class="card-content">
+                            <span class="card-label">PROJECT 02 · LAB 5 + INTEGRATION</span>
+                            <h3>MyCalorie – Extended Application</h3>
+
+                            <p class="card-description">
+                                An enhanced version of MyCalorie that integrates
+                                local storage, cloud services, internet-based
+                                nutritional information and barcode scanning.
+                            </p>
+
+                            <div class="project-problem">
+                                <strong>Problem Statement</strong>
+                                Weight management depends on several factors,
+                                including the amount and type of food consumed
+                                and meal timing. MyCalorie helps users track their
+                                daily calorie intake according to their calorie
+                                deficit goals while providing meal suggestions
+                                to support healthier eating habits.
+                            </div>
+
+                            <div class="video-wrapper">
+                                <iframe
+                                    src="https://www.youtube.com/embed/awI1NblO-vg"
+                                    title="MyCalorie Project 2 Video Demonstration"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="reflection">
+                                <h4>Lessons Learned</h4>
+                                <p>
+                                    This project expanded my understanding of
+                                    Android development by integrating Room Database,
+                                    Firebase Authentication, Cloud Firestore and
+                                    REST API services. I also gained practical
+                                    experience using CameraX and ML Kit for barcode
+                                    scanning, while learning how different technologies
+                                    work together in a complete application.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a class="button button-primary"
+                                   href="https://github.com/a2097/A209776_Damia_Norizal_Project2"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- REFLECTION -->
+        <section class="reflection-section" id="reflection">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Personal Development</span>
+                    <h2>Reflection & Learning Journey</h2>
+                    <p>
+                        Reflecting on the knowledge, challenges and experiences
+                        gained throughout the semester.
+                    </p>
+                </div>
+
+                <div class="reflection-panel">
+                    <p>
+                        Throughout this semester, I have developed a stronger
+                        understanding of Android application development, starting
+                        from designing basic interfaces and gradually implementing
+                        more advanced functionalities. Each lab provided
+                        practical experience that contributed to the development
+                        of my MyCalorie application.
+                    </p>
+
+                    <p>
+                        One of the main challenges was integrating different
+                        technologies, particularly local databases, Firebase,
+                        external APIs and camera-based barcode scanning. Solving
+                        these challenges improved my problem-solving skills and
+                        taught me the importance of testing and debugging each
+                        component carefully.
+                    </p>
+
+                    <p>
+                        I also learned that developing a useful mobile application
+                        involves more than writing code. It requires understanding
+                        user needs, designing an intuitive experience and ensuring
+                        that information is stored and retrieved reliably.
+                    </p>
+
+                    <p>
+                        Overall, this course has strengthened my confidence in
+                        developing Android applications and motivated me to
+                        continue exploring mobile technologies to create practical
+                        solutions to real-world problems.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Technical Knowledge</span>
+                    <h2>Skills & Tech Stack</h2>
+                    <p>
+                        Technologies and development tools used throughout
+                        my lab activities and projects.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="Kotlin">🟣</span>
+                        <strong>Kotlin</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="Jetpack Compose">📱</span>
+                        <strong>Jetpack Compose</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="Room Database">🗄️</span>
+                        <strong>Room Database</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="REST API">🌐</span>
+                        <strong>REST API</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="Firebase">🔥</span>
+                        <strong>Firebase Firestore</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="ML Kit">🤖</span>
+                        <strong>Google ML Kit</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="CameraX">📷</span>
+                        <strong>CameraX</strong>
+                    </div>
+
+                    <div class="skill">
+                        <span class="skill-icon" role="img" aria-label="Android Studio">💻</span>
+                        <strong>Android Studio</strong>
+                    </div>
+                </div>
+
+                <div class="reflection-panel" style="margin-top: 25px;">
+                    <p>
+                        <strong style="color: var(--primary-dark);">Additional implementation detail:</strong>
+                        The MyCalorie application retrieves nutritional information
+                        from Open Food Facts using HTTP requests and JSON parsing
+                        with Kotlin's HttpURLConnection. Firebase Authentication
+                        and Cloud Firestore provide account and community features,
+                        while CameraX and ML Kit support barcode scanning.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESOURCES -->
+        <section class="resources-section" id="resources">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">References & Acknowledgements</span>
+                    <h2>Resources</h2>
+                    <p>
+                        Documentation, APIs and libraries that supported
+                        the development of my Android applications.
+                    </p>
+                </div>
+
+                <div class="resources-grid">
+
+                    <div class="resource-card">
+                        <h3>Android Development</h3>
+                        <ul>
+                            <li>
+                                <a href="https://developer.android.com/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Android Developers Documentation
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developer.android.com/develop/ui/compose"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Jetpack Compose
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developer.android.com/training/data-storage/room"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Android Room Persistence Library
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developer.android.com/jetpack/androidx/releases/camera"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Android CameraX
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>Firebase & Machine Learning</h3>
+                        <ul>
+                            <li>
+                                <a href="https://firebase.google.com/docs/auth"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Firebase Authentication
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://firebase.google.com/docs/firestore"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Cloud Firestore
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developers.google.com/ml-kit/vision/barcode-scanning"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Google ML Kit Barcode Scanning
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>External API</h3>
+                        <ul>
+                            <li>
+                                <a href="https://world.openfoodfacts.org/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Open Food Facts Database
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://openfoodfacts.github.io/openfoodfacts-server/api/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Open Food Facts API Documentation
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h3>Development Tools & Documentation</h3>
+                        <ul>
+                            <li>
+                                <a href="https://kotlinlang.org/docs/home.html"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Kotlin Documentation
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developer.android.com/studio"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Android Studio
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://developers.google.com/ml-kit"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Google ML Kit Documentation
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="acknowledgement">
+                        <h3>Acknowledgement of AI Assistance</h3>
+                        <p>
+                            AI assistance was used as a supplementary learning
+                            resource during the development of this portfolio
+                            and the MyCalorie application. It supported code
+                            explanations, debugging, technical guidance and
+                            documentation preparation. All implementation,
+                            testing, modifications and final decisions were
+                            reviewed and carried out as part of my learning process.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                Designed and developed by
+                <strong>DAMIA IRDINA BINTI MOHD HAFIZ</strong>
+            </p>
+            <p>Matric No: A209776 · Computer Science - Software Technology</p>
+            <p class="footer-year">
+                Mobile Application Programming e-Portfolio · 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- INLINE JAVASCRIPT -->
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                menuToggle.textContent = "☰";
+            });
+        });
+    </script>
+
+</body>
+</html>
