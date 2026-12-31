@@ -658,6 +658,48 @@
                 transition-duration: 0.01ms !important;
             }
         }
+        
+        .lab-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .lab-images img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: transform 0.3s ease;
+        }
+
+        .lab-images img:hover {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 600px) {
+            .lab-images {
+                grid-template-columns: 1fr;
+            }
+
+            .lab-images img {
+                height: auto;
+            }
+        }
+        .lab-images figure {
+            margin: 0;
+            text-align: center;
+        }
+
+        .lab-images figcaption {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        
     </style>
 </head>
 
@@ -808,6 +850,14 @@
                                     layout principles to make an application easier to use.
                                 </p>
                             </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/lab1-1.png" alt="Lab 1 Home Screen">
+                                    <figcaption>Home Screen</figcaption>
+                                </figure>
+                            </div>
+                            
                         </div>
                     </article>
 
@@ -843,6 +893,18 @@
                                     information displayed on the screen.
                                 </p>
                             </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/lab2-1.png" alt="Lab 2 Home Screen">
+                                    <figcaption>Home Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab2-2.png" alt="Lab 2 Calorie Logs">
+                                    <figcaption>Calorie Logs</figcaption>
+                                </figure>
+                            </div>
+                            
                         </div>
                     </article>
 
@@ -878,6 +940,26 @@
                                     overall user experience.
                                 </p>
                             </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/lab3-1.png" alt="Lab 3 Home Screen">
+                                    <figcaption>Home Screen (Dark mode)</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab3-2.png" alt="Lab 3 Calorie Logs">
+                                    <figcaption>Calorie Logs (Dark mode)</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab3-3.png" alt="Lab 3 Home Screen">
+                                    <figcaption>Home Screen (Light mode)</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab3-4.png" alt="Lab 3 Calorie Logs">
+                                    <figcaption>Calorie Logs (Light mode)</figcaption>
+                                </figure>
+                            </div>
+                            
                         </div>
                     </article>
 
@@ -913,6 +995,26 @@
                                     than separate interface screens.
                                 </p>
                             </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/lab4-1.png" alt="Lab 4 Home Screen">
+                                    <figcaption>Home Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab4-2.png" alt="Lab 4 Log in Screen">
+                                    <figcaption>Log in Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab4-3.png" alt="Lab 4 Calorie Logs">
+                                    <figcaption>Calorie Logs Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab4-4.png" alt="Lab 4 Progress">
+                                    <figcaption>Progress Screen</figcaption>
+                                </figure>
+                            </div>
+                            
                         </div>
                     </article>
 
@@ -947,6 +1049,19 @@
                                     beyond temporary screen states.
                                 </p>
                             </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/lab5-1.png" alt="Lab 5 Calorie Logs">
+                                    <img src="images/lab4-2.png" alt="Lab 5 Calorie Logs pt.2">
+                                    <figcaption>Calorie Logs Screenn</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/lab5-3.png" alt="Lab 5 Progress">
+                                    <figcaption>Progress Screen</figcaption>
+                                </figure>
+                            </div>
+                            
                         </div>
                     </article>
 
@@ -1014,6 +1129,30 @@
                                 </p>
                             </div>
 
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/project1-1.png" alt="Project 1 Home Screen">
+                                    <figcaption>Home Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project1-2.png" alt="Project1 Sign in Screen">
+                                    <figcaption>Sign in Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project1-3.png" alt="Project1 Calorie Logs">
+                                    <img src="images/project1-3.1.png" alt="Project1 Calorie Logs pt.2">
+                                    <figcaption>Calorie Logs Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project1-4.png" alt="Project1 Progress">
+                                    <figcaption>Progress Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project1-5.png" alt="Project1 Recipe">
+                                    <figcaption>Recipe Screen</figcaption>
+                                </figure>
+                            </div>
+
                             <div class="project-links">
                                 <a class="button button-primary"
                                    href="https://github.com/a2097/A209776_Damia_Norizal_Project1"
@@ -1069,6 +1208,33 @@
                                     scanning, while learning how different technologies
                                     work together in a complete application.
                                 </p>
+                            </div>
+
+                            <div class="lab-images">
+                                <figure>
+                                    <img src="images/project2-1.png" alt="Project 2 Home Screen">
+                                    <figcaption>Home Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project2-2.png" alt="Project1 Create Account Screen">
+                                    <figcaption>Create Account Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project2-3.png" alt="Project2 Calorie Needs">
+                                    <figcaption>Calorie Need Quiz Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project2-4.png" alt="Project2 Nutrition Infor">
+                                    <figcaption>Nutrition Information Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project2-5.png" alt="Project2 Barcode Scanner">
+                                    <figcaption>Barcode Scanner Screen</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/project2-6.png" alt="Project2 Community">
+                                    <figcaption>Community Screen</figcaption>
+                                </figure>
                             </div>
 
                             <div class="project-links">
